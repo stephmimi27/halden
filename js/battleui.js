@@ -14,7 +14,7 @@ function updateBattle(b){
  $('#cr').textContent=b.credits;$('#rd').textContent=Math.min(b.turn+1,Battle.MAX_TURNS)+' of '+Battle.MAX_TURNS;
 }
 function renderBattle(b){
- screen('',`<div class="scene arena" id="arena">
+ screen('battle',`<div class="scene arena" id="arena">
  <div class="plate foe"><div class="nm"><b>RIVAL ${b.comp.name}</b></div><div class="bar"><span>FIT</span><div class="track"><i id="bf"></i></div></div><div class="pills" id="pf"></div></div>
  <div class="plat pf"></div><img class="spr slidein-f" id="sf" src="${Spr.foe(b.comp)}">
  <div class="plat pm"></div><img class="spr slidein-m" id="sm" src="${Spr.chip(b.chip)}">
