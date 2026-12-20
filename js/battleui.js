@@ -49,14 +49,14 @@ async function pickMove(b){
 }
 async function fight(b){
  SPK='';renderBattle(b);await sleep(900);
- await say(`${b.comp.name} is also bidding for ${b.cu.name}’s order!`);await say(`Go, ${b.chip.name}! Upgrade it until it hits ${b.cu.name}’s targets. Tip: spend credits on what ${b.cu.name} cares about most (★★★).`,false);await sleep(700);
+ await say(`${b.comp.name} is also bidding for ${b.cu.name}’s order! Halden’s design team, this is our moment!`);await say(`Go, ${b.chip.name}! Upgrade Halden’s chip until it hits ${b.cu.name}’s targets. Tip: spend credits on what ${b.cu.name} cares about most (★★★).`,false);await sleep(700);
  for(;;){
   await say(`Round ${b.turn+1}. What should ${b.chip.name} do?`,false);
   const i=await pickMove(b);if(i===6)break;
   const m=MOVES[i];await say(`${b.chip.name} used ${m.name}! ${m.tip}`,false);
   const r=Battle.playerMove(b,m);await act(b,'me',m,r);
   const d=r.after-r.before;
-  await say(d>=8?`It’s super effective for ${b.cu.name}’s needs!`:d>=3?`Good fit for ${b.cu.name}.`:d>.5?`A small gain.`:d<-.5?`That hurt the order score!`:`${b.cu.name} barely cares about that.`);
+  await say(d>=8?`Halden nailed it! That’s super effective for ${b.cu.name}’s needs!`:d>=3?`A strong fit for ${b.cu.name}. Halden’s tuning is paying off.`:d>.5?`A small gain for Halden’s design.`:d<-.5?`That hurt Halden’s order score!`:`${b.cu.name} barely cares about that.`);
   const f=Battle.foeMove(b);
   if(f){
    await say(`The rival ${b.comp.name} fires back with ${f.m.name}!`,false);await act(b,'foe',f.m,f);
@@ -68,6 +68,6 @@ async function fight(b){
  await say(`${b.cu.name} is weighing both offers...`,false);await sleep(1800);
  const res=Battle.finish(b);
  $(res.win?'#sf':'#sm').style.opacity='.3';$(res.win?'#sm':'#sf').classList.add('flash');
- await say(res.win?`${b.cu.name} chose ${b.chip.name}!`:`${b.cu.name} chose the rival ${b.comp.name}...`);
+ await say(res.win?`${b.cu.name} chose ${b.chip.name}! Another order won for Halden!`:`${b.cu.name} chose the rival ${b.comp.name}... Halden will learn from this one.`);
  return res;
 }

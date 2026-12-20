@@ -58,7 +58,7 @@ async function selectChip(cu){
  return new Promise(res=>{
   SPK='';screen('',`<div class="scene sel"><div class="cards">${CHIPS.map((h,i)=>{const over=h.stats.cost>cu.req.cost;return`<button class="card" data-i="${i}" ${over?'disabled':''}><img class="spr" src="${Spr.chip(h)}"><b>${h.name}</b><span class="tag" style="background:${h.color}">${h.type}</span>${['speed','power','accuracy'].map(k=>`<div class="rb"><span>${SHORT[k]}</span>${pb(k,cu,h.stats[k])}</div>`).join('')}<div class="cp ${over?'no':''}">${fmt('cost',h.stats.cost)}${over?'<br>OVER BUDGET':''}</div></button>`}).join('')}</div></div>${dock}`);
   const menu=html=>{const m=$('#menu');m.className='menu row';m.innerHTML=html;const v=$('#vo');if(v)v.onclick=()=>modal(slip(cu,1),'BACK')};
-  const idle=()=>{say(`You are the chip designer. Pick a base chip for ${cu.name}’s order. Tap a chip to inspect it. Tip: a good base chip already reaches some targets (green bars).`,false);menu('<button class="btn wide" id="vo">VIEW ORDER</button>')};idle();
+  const idle=()=>{say(`You’re in the Halden design lab. Pick a Halden base chip for ${cu.name}’s order. Tap a chip to inspect it. Tip: a good base chip already reaches some targets (green bars).`,false);menu('<button class="btn wide" id="vo">VIEW ORDER</button>')};idle();
   $('.cards').onclick=e=>{const b=e.target.closest('.card');if(!b||b.disabled)return;const h=CHIPS[+b.dataset.i],left=cu.req.cost-h.stats.cost;beep(700);
    document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c===b));
    say(`${h.name} (${h.type}): ${h.blurb} Budget $${cu.req.cost} minus chip $${h.stats.cost} leaves $${left} for upgrades. Use this chip?`,false);
