@@ -200,10 +200,12 @@ html,body{height:100%}
 .market .person{height:96%}.slip{width:62%;font-size:7px;padding:6px}.slip .key{display:none}.rq{margin:3px 0}
 .np{font-size:7px;padding:3px 6px}.roster img{width:20px;height:26px}
 @media(min-width:900px){
- .panel{flex:0 0 38%;padding:12px;gap:12px;grid-template-columns:1.4fr 1fr}.panel.bp{grid-template-columns:1fr}
- .panel.bp .tgtbox,.panel.bp .msg,.panel.bp .menu{grid-column:1}
- .tgtbox{display:block;overflow:auto}.only-m{display:none}.btn small.d{display:block}.btn{font-size:11px;padding:8px}.btn small{font-size:8px}
- .msg{font-size:13px;max-height:none;min-height:100px}.slip{width:34%;font-size:10px;padding:12px}.slip .key{display:block}
+ .panel{flex:0 0 38%;padding:12px;gap:12px;grid-template-columns:1.4fr 1fr}.panel.bp{flex:0 0 46%;grid-template-columns:1fr 1fr;grid-template-rows:min-content 1fr;overflow:hidden;align-content:stretch}
+ .panel.bp .tgtbox{grid-column:1;grid-row:1 / 3;overflow:auto}
+ .panel.bp .msg{grid-column:2;grid-row:1}
+ .panel.bp .menu{grid-column:2;grid-row:2;align-content:start;overflow:auto}
+ .tgtbox{display:block;overflow:visible}.only-m{display:none}.btn small.d{display:block}.btn{font-size:11px;padding:8px}.btn small{font-size:8px}
+ .msg{font-size:13px;max-height:none;min-height:0}.slip{width:34%;font-size:10px;padding:12px}.slip .key{display:block}
  .np{font-size:10px}.roster img{width:34px;height:44px}.plate{font-size:11px}.pill{font-size:8px}
  .tgt{font-size:10px}.tr{grid-template-columns:110px 1fr 120px}
 }
@@ -221,7 +223,7 @@ button,.card{touch-action:manipulation}
 }
 @media(min-width:900px){
  body{align-items:center}
- #game{width:min(100vw,160dvh);height:min(100dvh,62.5vw)}
+ #game{width:100vw;height:100dvh}
  #game.battle{background:linear-gradient(#8fd3ff 0 32.24%,#5bb85b 32.24%)}
  .scene.arena{flex:0 0 auto;align-self:center;width:min(99.2dvh,62vw);aspect-ratio:16/10}
 }
