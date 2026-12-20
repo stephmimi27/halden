@@ -25,7 +25,7 @@ async function titleScreen(){
  SPK='';
  screen('tsc',`<div class="sky"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div></div><div class="hill h1"></div><div class="hill h2"></div><div class="grass"></div><div class="path"></div>
  <img class="spr tree t1" src="${Spr.tree()}"><img class="spr tree t2" src="${Spr.tree()}">
- <div class="logo"><div class="sign"><div class="brand-mark" aria-label="Halden Microsystems and Intercept"><span class="brand-halden">HALDEN</span><span class="brand-x" aria-hidden="true">×</span><img class="intercept-lockup" src="assets/intercept-lockup-ink.svg" alt="Intercept"></div><div class="ban">CHIP BATTLE</div></div></div>
+ <div class="logo"><div class="sign"><div class="brand-mark" aria-label="Halden Microsystems and Intercept"><img class="halden-mark" src="assets/halden-mark.svg" alt="Halden chip emblem"><span class="brand-halden">HALDEN</span><span class="brand-x" aria-hidden="true">×</span><img class="intercept-lockup" src="assets/intercept-lockup-ink.svg" alt="Intercept"></div><div class="ban">CHIP BATTLE</div></div></div>
  <div class="crit"><img class="spr c" src="${Spr.chip(CHIPS[1])}"><img class="spr" src="${Spr.yumi()}"><img class="spr c" src="${Spr.chip(CHIPS[0])}"><img class="spr c" src="${Spr.chip(CHIPS[2])}"></div>
  <div class="tbtn"><button class="plank" id="go">START GAME</button></div>
  <i class="leaf l1"></i><i class="leaf l2"></i><i class="leaf l3"></i><div class="tfine">Synthetic gameplay data. Halden is fictional.</div>`);
