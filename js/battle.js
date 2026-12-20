@@ -1,6 +1,6 @@
 // Pure game logic. No DOM access.
 const Battle={
- MAX_TURNS:8, CREDITS:150,
+ MAX_TURNS:8,
  sat(k,v,r){
   if(k==='cost'){const sl=1-v/r;return v>r?0:Math.min(1.15,.75+sl*1.2)}
   const x=k==='speed'?v/r:k==='power'?r/v:(v-70)/(r-70);
@@ -26,7 +26,7 @@ const Battle={
   const c=COMPETITORS.filter(x=>x.stats.cost<=cu.req.cost).map(x=>({x,s:this.score(x.stats,cu).total})).sort((a,b)=>b.s-a.s).slice(0,3);
   return c[Math.floor(Math.random()*c.length)].x;
  },
- newBattle(cu,chip,comp){return{cu,chip,comp,base:{...chip.stats},me:{...chip.stats},foe:{...comp.stats},credits:this.CREDITS,fcr:this.CREDITS,spent:0,turn:0,uses:{},fu:{},foeTurns:0,log:[]}},
+ newBattle(cu,chip,comp){const credits=cu.req.cost;return{cu,chip,comp,base:{...chip.stats},me:{...chip.stats},foe:{...comp.stats},creditLimit:credits,credits,fcr:credits,spent:0,turn:0,uses:{},fu:{},foeTurns:0,log:[]}},
  decay(n){return Math.pow(.65,n||0)}, // repeating a move gives less each time
  why(b,m){ // null if usable, else reason
   if(b.turn>=this.MAX_TURNS)return'No turns';

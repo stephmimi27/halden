@@ -74,7 +74,7 @@ async function showResult(b,res){
   return`<tr><th>${k==='cost'?'Budget $'+cu.req.cost:PLABEL[k]+' (needs '+TG(k,cu)+')'}</th><td class="${a?'ok':'no'}">${f(b.me,a)}</td><td class="${c?'ok':'no'}">${f(b.foe,c)}</td></tr>`};
  const trade=STATS.filter(k=>Math.abs(b.me[k]-b.base[k])>.05).map(k=>k==='cost'?`Cost ${fmt(k,b.base[k])} to ${fmt(k,b.me[k])}`:`${PLABEL[k]} ${PT(k,b.base[k])} to ${PT(k,b.me[k])}`).join(', ');
  const detail=`<div class="debrief"><h3>${cu.name} at ${cu.company}: ${cu.biz}</h3><table><tr><th></th><th>Your ${chip.name}</th><th>Rival ${comp.name}</th></tr>${STATS.map(row).join('')}</table>
- <p>Credits spent: ${b.spent} of ${Battle.CREDITS}. Your chip costs ${fmt('cost',b.me.cost)} against a ${fmt('cost',cu.req.cost)} budget (${Math.round(res.sp.slack*100)}% to spare).</p>
+ <p>Credits spent: ${b.spent} of ${b.creditLimit}. Your chip costs ${fmt('cost',b.me.cost)} against a ${fmt('cost',cu.req.cost)} budget (${Math.round(res.sp.slack*100)}% to spare).</p>
  <p>Your trade-offs: ${trade||'none. You used the stock chip.'}</p>
  <div class="lesson">The best chip is not the fastest. It balances speed, efficiency, accuracy and cost for the customer’s workload.</div>
  <p class="fine">Synthetic gameplay figures, not real benchmarks.</p></div>`;
