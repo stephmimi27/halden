@@ -26,11 +26,10 @@ const Battle={
   const c=COMPETITORS.filter(x=>x.stats.cost<=cu.req.cost).map(x=>({x,s:this.score(x.stats,cu).total})).sort((a,b)=>b.s-a.s).slice(0,3);
   return c[Math.floor(Math.random()*c.length)].x;
  },
- newBattle(cu,chip,comp){const credits=cu.req.cost;return{cu,chip,comp,base:{...chip.stats},me:{...chip.stats},foe:{...comp.stats},creditLimit:credits,credits,fcr:credits,spent:0,turn:0,uses:{},fu:{},foeTurns:0,log:[]}},
+ newBattle(cu,chip,comp){return{cu,chip,comp,base:{...chip.stats},me:{...chip.stats},foe:{...comp.stats},turn:0,uses:{},fu:{},foeTurns:0,log:[]}},
  decay(n){return Math.pow(.65,n||0)}, // repeating a move gives less each time
  why(b,m){ // null if usable, else reason
   if(b.turn>=this.MAX_TURNS)return'No turns';
-  if(b.credits<m.cost)return'No credits';
   if(this.apply(b.me,m.fx,this.decay(b.uses[m.id])).cost>b.cu.req.cost)return'Over budget';
   return null;
  },
@@ -38,17 +37,17 @@ const Battle={
  playerMove(b,m){
   const before=this.score(b.me,b.cu).total,old=b.me;
   b.me=this.apply(b.me,m.fx,this.decay(b.uses[m.id]));
-  b.uses[m.id]=(b.uses[m.id]||0)+1;b.credits-=m.cost;b.spent+=m.cost;b.turn++;b.log.push({m,old});
+  b.uses[m.id]=(b.uses[m.id]||0)+1;b.turn++;b.log.push({m,old});
   return{before,after:this.score(b.me,b.cu).total,old};
  },
  foeMove(b){
   if(b.foeTurns>=b.turn)return null;
   const cur=this.score(b.foe,b.cu).total;
-  const opts=b.comp.moves.filter(m=>m.cost<=b.fcr).map(m=>{const ns=this.apply(b.foe,m.fx,this.decay(b.fu[m.name]));return{m,ns,g:this.score(ns,b.cu).total-cur}})
+  const opts=b.comp.moves.map(m=>{const ns=this.apply(b.foe,m.fx,this.decay(b.fu[m.name]));return{m,ns,g:this.score(ns,b.cu).total-cur}})
    .filter(o=>o.ns.cost<=b.cu.req.cost).sort((a,c)=>c.g-a.g);
   if(!opts.length||opts[0].g<=.3)return null;
   const p=opts.length>1&&Math.random()>b.comp.skill&&opts[1].g>0?opts[1]:opts[0];
-  const old=b.foe;b.foe=p.ns;b.fu[p.m.name]=(b.fu[p.m.name]||0)+1;b.foeTurns++;b.fcr-=p.m.cost;
+  const old=b.foe;b.foe=p.ns;b.fu[p.m.name]=(b.fu[p.m.name]||0)+1;b.foeTurns++;
   return{m:p.m,before:cur,after:cur+p.g,old};
  },
  finish(b){
@@ -69,7 +68,7 @@ const Battle={
   if(lo.speed>wi.speed&&cu.w.speed<=.2)s+=` ${loName} was faster, but ${cu.name} did not value that speed enough to pay for it.`;
   if(lo.power<wi.power&&cu.w.power>=.4)s+=` ${loName} drew less power, which mattered a lot for ${cu.company}.`;
   const waste=b.log.filter(l=>cu.w[l.m.dim]<=.2);
-  if(waste.length)s+=` You spent ${waste.reduce((a,l)=>a+l.m.cost,0)} credits on ${[...new Set(waste.map(l=>l.m.name))].join(' and ')}, which ${cu.name} barely cares about.`;
+  if(waste.length)s+=` You used ${[...new Set(waste.map(l=>l.m.name))].join(' and ')}, which ${cu.name} barely cares about.`;
   return s;
  }
 };

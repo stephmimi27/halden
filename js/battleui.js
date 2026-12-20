@@ -11,14 +11,14 @@ function updateBattle(b){
  for(const[id,s]of[['m',b.me],['f',b.foe]]){const t=Battle.score(s,b.cu).total,bar=$('#b'+id);bar.style.width=Math.max(4,Math.min(100,t))+'%';bar.className=bcls(t);$('#p'+id).innerHTML=pillsHTML(s,b.cu)}
  $('#tgt').innerHTML=tgtHTML(b);
  $('#sm').src=Spr.chip(b.chip,b.uses);$('#sf').src=Spr.foe(b.comp,b.foeTurns);
- $('#cr').textContent=b.credits;$('#rd').textContent=Math.min(b.turn+1,Battle.MAX_TURNS)+' of '+Battle.MAX_TURNS;
+ $('#rd').textContent=Math.min(b.turn+1,Battle.MAX_TURNS)+' of '+Battle.MAX_TURNS;
 }
 function renderBattle(b){
  screen('battle',`<div class="scene arena" id="arena">
  <div class="plate foe"><div class="nm"><b>RIVAL ${b.comp.name}</b></div><div class="bar"><span>FIT</span><div class="track"><i id="bf"></i></div></div><div class="pills" id="pf"></div></div>
  <div class="plat pf"></div><img class="spr slidein-f" id="sf" src="${Spr.foe(b.comp)}">
  <div class="plat pm"></div><img class="spr slidein-m" id="sm" src="${Spr.chip(b.chip)}">
- <div class="plate me"><div class="nm"><b>${b.chip.name}</b><small>YOUR DESIGN</small></div><div class="bar"><span>FIT</span><div class="track"><i id="bm"></i></div></div><div class="pills" id="pm"></div><div class="cr">CREDITS <b id="cr"></b> · ROUND <b id="rd"></b></div></div></div>
+ <div class="plate me"><div class="nm"><b>${b.chip.name}</b><small>YOUR DESIGN</small></div><div class="bar"><span>FIT</span><div class="track"><i id="bm"></i></div></div><div class="pills" id="pm"></div><div class="cr">ROUND <b id="rd"></b></div></div></div>
  <div class="panel bp"><div class="tgt tgtbox" id="tgt"></div><div id="msg" class="msg" role="status"></div><div id="menu" class="menu"></div></div>`);
  updateBattle(b);
 }
@@ -39,7 +39,7 @@ async function act(b,side,m,r){
 const arrows=fx=>{const g=(v,good)=>`<span class="${good?'up':'dn'}">${v}</span>`;return[fx.speed&&g(`SPD${fx.speed>1?'▲':'▼'}`,fx.speed>1),fx.power&&g(`EFF${fx.power<1?'▲':'▼'}`,fx.power<1),fx.accuracy&&g(`ACC${fx.accuracy>0?'▲':'▼'}`,fx.accuracy>0),fx.cost&&g(`$${fx.cost>0?'▲':'▼'}`,fx.cost<0)].filter(Boolean).join(' ')};
 async function pickMove(b){
  for(;;){
-  const labels=MOVES.map(m=>{const w=Battle.why(b,m);return`${m.name}<small class="d">${m.desc}</small><small class="c">${m.cost} cr ${w?'· '+w:''} ${arrows(m.fx)}</small>`}).concat(['TARGETS<small class="c">see your bars</small>','<b>CLOSE THE DEAL</b><small class="c">Let the customer decide</small>']);
+  const labels=MOVES.map(m=>{const w=Battle.why(b,m);return`${m.name}<small class="d">${m.desc}</small><small class="c">${w?'· '+w:''} ${arrows(m.fx)}</small>`}).concat(['TARGETS<small class="c">see your bars</small>','<b>CLOSE THE DEAL</b><small class="c">Let the customer decide</small>']);
   const menu=choose(labels),ch=$('#menu').children;
   MOVES.forEach((m,i)=>{if(Battle.why(b,m))ch[i].disabled=true});ch[5].classList.add('only-m');ch[6].classList.add('wide');
   const i=await menu;
@@ -49,7 +49,7 @@ async function pickMove(b){
 }
 async function fight(b){
  SPK='';renderBattle(b);await sleep(900);
- await say(`${b.comp.name} is also bidding for ${b.cu.name}’s order! Halden’s design team, this is our moment!`);await say(`Go, ${b.chip.name}! Upgrade Halden’s chip until it hits ${b.cu.name}’s targets. Tip: spend credits on what ${b.cu.name} cares about most (★★★).`,false);await sleep(700);
+ await say(`${b.comp.name} is also bidding for ${b.cu.name}’s order! Halden’s design team, this is our moment!`);await say(`Go, ${b.chip.name}! Upgrade Halden’s chip until it hits ${b.cu.name}’s targets. Tip: focus on what ${b.cu.name} cares about most (★★★), and keep the chip under budget.`,false);await sleep(700);
  for(;;){
   await say(`Round ${b.turn+1}. What should ${b.chip.name} do?`,false);
   const i=await pickMove(b);if(i===6)break;

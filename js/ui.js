@@ -61,7 +61,7 @@ async function selectChip(cu){
   const idle=()=>{say(`You’re in the Halden design lab. Pick a Halden base chip for ${cu.name}’s order. Tap a chip to inspect it. Tip: a good base chip already reaches some targets (green bars).`,false);menu('<button class="btn wide" id="vo">VIEW ORDER</button>')};idle();
   $('.cards').onclick=e=>{const b=e.target.closest('.card');if(!b||b.disabled)return;const h=CHIPS[+b.dataset.i],left=cu.req.cost-h.stats.cost;beep(700);
    document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c===b));
-   say(`${h.name} (${h.type}): ${h.blurb} Budget $${cu.req.cost} minus chip $${h.stats.cost} leaves $${left} for upgrades. Use this chip?`,false);
+   say(`${h.name} (${h.type}): ${h.blurb} It costs $${h.stats.cost} against the hard budget cutoff of $${cu.req.cost}, leaving $${left} of room for upgrades. Use this chip?`,false);
    menu('<button class="btn" id="ok">CONFIRM</button><button class="btn" id="no">CHOOSE AGAIN</button><button class="btn wide" id="vo">VIEW ORDER</button>');
    $('#ok').onclick=()=>{beep(880);res(h)};
    $('#no').onclick=()=>{document.querySelectorAll('.card').forEach(c=>c.classList.remove('sel'));idle()};
@@ -74,7 +74,7 @@ async function showResult(b,res){
   return`<tr><th>${k==='cost'?'Budget $'+cu.req.cost:PLABEL[k]+' (needs '+TG(k,cu)+')'}</th><td class="${a?'ok':'no'}">${f(b.me,a)}</td><td class="${c?'ok':'no'}">${f(b.foe,c)}</td></tr>`};
  const trade=STATS.filter(k=>Math.abs(b.me[k]-b.base[k])>.05).map(k=>k==='cost'?`Cost ${fmt(k,b.base[k])} to ${fmt(k,b.me[k])}`:`${PLABEL[k]} ${PT(k,b.base[k])} to ${PT(k,b.me[k])}`).join(', ');
  const detail=`<div class="debrief"><h3>${cu.name} at ${cu.company}: ${cu.biz}</h3><table><tr><th></th><th>Your ${chip.name}</th><th>Rival ${comp.name}</th></tr>${STATS.map(row).join('')}</table>
- <p>Credits spent: ${b.spent} of ${b.creditLimit}. Your chip costs ${fmt('cost',b.me.cost)} against a ${fmt('cost',cu.req.cost)} budget (${Math.round(res.sp.slack*100)}% to spare).</p>
+ <p>Your chip costs ${fmt('cost',b.me.cost)} against a ${fmt('cost',cu.req.cost)} hard budget cutoff (${Math.round(res.sp.slack*100)}% to spare).</p>
  <p>Your trade-offs: ${trade||'none. You used the stock chip.'}</p>
  <div class="lesson">The best chip is not the fastest. It balances speed, efficiency, accuracy and cost for the customer’s workload.</div>
  <p class="fine">Synthetic gameplay figures, not real benchmarks.</p></div>`;
