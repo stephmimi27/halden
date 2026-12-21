@@ -39,7 +39,7 @@ async function act(b,side,m,r){
 const arrows=fx=>{const g=(v,good)=>`<span class="${good?'up':'dn'}">${v}</span>`;return[fx.speed&&g(`SPD${fx.speed>1?'▲':'▼'}`,fx.speed>1),fx.power&&g(`EFF${fx.power<1?'▲':'▼'}`,fx.power<1),fx.accuracy&&g(`ACC${fx.accuracy>0?'▲':'▼'}`,fx.accuracy>0),fx.cost&&g(`$${fx.cost>0?'▲':'▼'}`,fx.cost<0)].filter(Boolean).join(' ')};
 async function pickMove(b){
  for(;;){
-  const labels=MOVES.map(m=>{const w=Battle.why(b,m);return`${m.name}<small class="d">${m.desc}</small><small class="c">${w?'· '+w:''} ${arrows(m.fx)}</small>`}).concat(['TARGETS<small class="c">see your bars</small>','<b>CLOSE THE DEAL</b><small class="c">Let the customer decide</small>']);
+  const labels=MOVES.map(m=>{const w=Battle.why(b,m);return`${m.name}<small class="d">${m.desc}</small><small class="c">${m.cost} credits${w?' · '+w:''} ${arrows(m.fx)}</small>`}).concat(['TARGETS<small class="c">see your bars</small>','<b>CLOSE THE DEAL</b><small class="c">Let the customer decide</small>']);
   const menu=choose(labels),ch=$('#menu').children;
   MOVES.forEach((m,i)=>{if(Battle.why(b,m))ch[i].disabled=true});ch[5].classList.add('only-m');ch[6].classList.add('wide');
   const i=await menu;
