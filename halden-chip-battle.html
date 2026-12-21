@@ -588,14 +588,14 @@ function updateBattle(b){
  for(const[id,s]of[['m',b.me],['f',b.foe]]){const t=Battle.score(s,b.cu).total,bar=$('#b'+id);bar.style.width=Math.max(4,Math.min(100,t))+'%';bar.className=bcls(t);$('#p'+id).innerHTML=pillsHTML(s,b.cu)}
  $('#tgt').innerHTML=tgtHTML(b);
  $('#sm').src=Spr.chip(b.chip,b.uses);$('#sf').src=Spr.foe(b.comp,b.foeTurns);
- $('#cr').textContent=b.credits;$('#rd').textContent=Math.min(b.turn+1,Battle.MAX_TURNS)+' of '+Battle.MAX_TURNS;
+ $('#rd').textContent=Math.min(b.turn+1,Battle.MAX_TURNS)+' of '+Battle.MAX_TURNS;
 }
 function renderBattle(b){
  screen('battle',`<div class="scene arena" id="arena">
  <div class="plate foe"><div class="nm"><b>RIVAL ${b.comp.name}</b></div><div class="bar"><span>FIT</span><div class="track"><i id="bf"></i></div></div><div class="pills" id="pf"></div></div>
  <div class="plat pf"></div><img class="spr slidein-f" id="sf" src="${Spr.foe(b.comp)}">
  <div class="plat pm"></div><img class="spr slidein-m" id="sm" src="${Spr.chip(b.chip)}">
- <div class="plate me"><div class="nm"><b>${b.chip.name}</b><small>YOUR DESIGN</small></div><div class="bar"><span>FIT</span><div class="track"><i id="bm"></i></div></div><div class="pills" id="pm"></div><div class="cr">CREDITS <b id="cr"></b> · ROUND <b id="rd"></b></div></div></div>
+ <div class="plate me"><div class="nm"><b>${b.chip.name}</b><small>YOUR DESIGN</small></div><div class="bar"><span>FIT</span><div class="track"><i id="bm"></i></div></div><div class="pills" id="pm"></div><div class="cr">ROUND <b id="rd"></b></div></div></div>
  <div class="panel bp"><div class="tgt tgtbox" id="tgt"></div><div id="msg" class="msg" role="status"></div><div id="menu" class="menu"></div></div>`);
  updateBattle(b);
 }
